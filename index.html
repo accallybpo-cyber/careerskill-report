@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerSkill Pro — Paid Campaign Report (Day 1 vs Day 2)</title>
+
+  <!-- Google Fonts: Hind Siliguri & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+            bengali: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0a1628',
+              800: '#0f2342',
+              700: '#16325c',
+            },
+            emeraldAccent: '#10b981',
+            cyanAccent: '#06b6d4',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      scroll-behavior: smooth;
+    }
+
+    .font-num {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+    }
+
+    /* Subtle grid pattern for hero header */
+    .hero-bg {
+      background: linear-gradient(135deg, #071120 0%, #0f2342 55%, #0c3547 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(6, 182, 212, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    /* Smooth card hover */
+    .kpi-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(15, 35, 66, 0.12);
+      border-color: #cbd5e1;
+    }
+
+    /* Tab active state */
+    .nav-tab.active {
+      background-color: #0f2342;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 35, 66, 0.2);
+    }
+
+    /* Hide scrollbar for mobile horizontal tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Print styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .tab-section {
+        display: block !important;
+        break-inside: avoid;
+        margin-bottom: 1.5rem;
+      }
+      .hero-bg {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 1.5rem !important;
+      }
+      .kpi-card, .bg-white {
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Header / Hero Banner -->
+  <header class="hero-bg text-white shadow-lg">
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 text-xs font-medium mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            ব্যাচ: ১ জানুয়ারি ২০২৭ (ফ্ল্যাট ৩০% ডিসকাউন্ট)
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+            CareerSkill Pro — পেইড ক্যাম্পেইন রিপোর্ট
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base mt-1.5">
+            দিন ১ (২৩ ডিসেম্বর) বনাম দিন ২ (২৪ ডিসেম্বর ২০২৬) • পারফরম্যান্স মূল্যায়ন ও অ্যাকশন প্ল্যান
+          </p>
+        </div>
+
+        <!-- Print / Save as PDF Button -->
+        <div class="no-print flex items-center gap-3">
+          <button
+            onclick="window.print()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-medium transition cursor-pointer backdrop-blur-sm"
+            aria-label="Print or Save as PDF"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Print / Save as PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation Tabs -->
+  <div class="no-print sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <nav class="flex items-center gap-2 py-3 overflow-x-auto no-scrollbar" aria-label="Report Sections">
+        <button data-tab="all" class="nav-tab active shrink-0 px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          সব দেখুন
+        </button>
+        <button data-tab="overview" class="nav-tab shrink-0 px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          ওভারভিউ (KPIs)
+        </button>
+        <button data-tab="comparison" class="nav-tab shrink-0 px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          দিন ১ বনাম দিন ২
+        </button>
+        <button data-tab="courses" class="nav-tab shrink-0 px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          ৩টি কোর্স অ্যাড
+        </button>
+        <button data-tab="leads" class="nav-tab shrink-0 px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          লিডস সামারি
+        </button>
+        <button data-tab="nextsteps" class="nav-tab shrink-0 px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          পরবর্তী করণীয়
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-7 space-y-8">
+
+    <!-- 1. OVERVIEW KPIs -->
+    <section id="sec-overview" class="tab-section space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">ওভারভিউ (২ দিনের সামগ্রিক ফলাফল)</h2>
+          <p class="text-sm text-slate-500">২৩ ডিসেম্বর ও ২৪ ডিসেম্বর ২০২৬-এর সম্মিলিত পারফরম্যান্স</p>
+        </div>
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+          ● ২টি ক্যাম্পেইন সচল
+        </span>
+      </div>
+
+      <!-- KPI Cards Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
+        <!-- Total Spend -->
+        <div class="kpi-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+          <p class="text-xs font-medium text-slate-500">মোট ২ দিনের খরচ</p>
+          <p class="font-num text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">৳3,482.86</p>
+          <div class="mt-2 inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+            দিন ১ + দিন ২
+          </div>
+        </div>
+
+        <!-- Total Reach -->
+        <div class="kpi-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+          <p class="text-xs font-medium text-slate-500">মোট রিচ (Reach)</p>
+          <p class="font-num text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">29,474</p>
+          <div class="mt-2 inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-700">
+            ↑ দিন ২-এ বেড়েছে
+          </div>
+        </div>
+
+        <!-- Total Impressions -->
+        <div class="kpi-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+          <p class="text-xs font-medium text-slate-500">মোট ইম্প্রেশন</p>
+          <p class="font-num text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">38,727</p>
+          <div class="mt-2 inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-700">
+            ↑ +5,659 (দিন ২)
+          </div>
+        </div>
+
+        <!-- Total Messaging Conversations -->
+        <div class="kpi-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+          <p class="text-xs font-medium text-slate-500">মোট মেসেজ</p>
+          <p class="font-num text-xl sm:text-2xl font-extrabold text-navy-800 mt-1.5">146</p>
+          <div class="mt-2 inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">
+            গড় ৳16.96 / মেসেজ
+          </div>
+        </div>
+
+        <!-- Net Follower Growth -->
+        <div class="kpi-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+          <p class="text-xs font-medium text-slate-500">নিট ফলোয়ার বৃদ্ধি</p>
+          <p class="font-num text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1.5">+92</p>
+          <div class="mt-2 inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
+            ↑ +41 (দিন ২)
+          </div>
+        </div>
+
+        <!-- Inbox Response Rate -->
+        <div class="kpi-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+          <p class="text-xs font-medium text-slate-500">রেসপন্স রেট</p>
+          <p class="font-num text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1.5">96.7%</p>
+          <div class="mt-2 inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
+            ↑ +2.0% উন্নতি
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-1">
+        <!-- Chart 1: Day 1 vs Day 2 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">দিন ১ বনাম দিন ২ তুলনামূলক চার্ট</h3>
+              <p class="text-xs text-slate-500 mt-0.5">মোট খরচ (৳), রিচ (Reach ÷ 10) এবং রেজাল্ট (Page Visits + Messages)</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Grouped Bar</span>
+          </div>
+          <div class="relative h-64 sm:h-72 w-full">
+            <canvas id="dayComparisonChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: 3 Course Ads Cumulative Performance -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">৩টি কোর্স অ্যাডের তুলনা (মোট মেসেজ ও খরচ)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">২৪ ডিসেম্বর পর্যন্ত মোট মেসেজ এবং প্রতি মেসেজে খরচ (৳)</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">Horizontal</span>
+          </div>
+          <div class="relative h-64 sm:h-72 w-full">
+            <canvas id="courseAdsChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COMPARISON TABLE (DAY 1 VS DAY 2) -->
+    <section id="sec-comparison" class="tab-section space-y-5">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">তুলনামূলক মূল্যায়ন (দিন ১ বনাম দিন ২)</h2>
+        <p class="text-sm text-slate-500">ক্যাম্পেইন ভিত্তিক ও পেজ ইনসাইটসের বিস্তারিত পার্থক্য</p>
+      </div>
+
+      <!-- Campaign 1 & 2 Table -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div class="px-5 py-4 bg-slate-50/80 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="font-bold text-slate-800 text-sm sm:text-base">১. পেইড ক্যাম্পেইন পারফরম্যান্স</h3>
+          <span class="text-xs text-slate-500">২৩–২৪ ডিসেম্বর ২০২৬</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3 px-4 font-semibold">ক্যাম্পেইন ও মেট্রিক</th>
+                <th class="py-3 px-4 font-semibold text-right">দিন ১ (২৩ ডিসে)</th>
+                <th class="py-3 px-4 font-semibold text-right">দিন ২ (২৪ ডিসে)</th>
+                <th class="py-3 px-4 font-semibold text-right">মোট / পরিবর্তন</th>
+                <th class="py-3 px-4 font-semibold">মূল্যায়ন</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <!-- Campaign 1 Header -->
+              <tr class="bg-cyan-50/40">
+                <td colspan="5" class="py-2.5 px-4 font-bold text-navy-800 text-xs sm:text-sm">
+                  ক্যাম্পেইন ১: CSP_Follower_Growth_Dec2026
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 text-slate-700 font-medium">খরচ (Spend)</td>
+                <td class="py-3 px-4 text-right font-num">৳513.85</td>
+                <td class="py-3 px-4 text-right font-num">৳493.19</td>
+                <td class="py-3 px-4 text-right font-num font-semibold">৳1,007.04</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">নিয়ন্ত্রিত</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 text-slate-700 font-medium">রিচ / ইম্প্রেশন</td>
+                <td class="py-3 px-4 text-right font-num">2,288 / 2,966</td>
+                <td class="py-3 px-4 text-right font-num">3,568 / 3,966</td>
+                <td class="py-3 px-4 text-right font-num font-semibold">5,856 / 6,932</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">↑ রিচ বেড়েছে</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 text-slate-700 font-medium">পেজ ভিজিট (Results)</td>
+                <td class="py-3 px-4 text-right font-num">261</td>
+                <td class="py-3 px-4 text-right font-num">296</td>
+                <td class="py-3 px-4 text-right font-num font-semibold">557</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">↑ +35 বেশি</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 text-slate-700 font-medium">প্রতি ভিজিটে খরচ</td>
+                <td class="py-3 px-4 text-right font-num">৳1.97</td>
+                <td class="py-3 px-4 text-right font-num font-bold text-emerald-700">৳1.67</td>
+                <td class="py-3 px-4 text-right font-num text-emerald-700 font-semibold">-৳0.30</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">উন্নত হয়েছে</span></td>
+              </tr>
+
+              <!-- Campaign 2 Header -->
+              <tr class="bg-blue-50/40">
+                <td colspan="5" class="py-2.5 px-4 font-bold text-navy-800 text-xs sm:text-sm">
+                  ক্যাম্পেইন ২: Course_Boosting_Leads_Jan2027
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 text-slate-700 font-medium">খরচ (Spend)</td>
+                <td class="py-3 px-4 text-right font-num">৳1,120.59</td>
+                <td class="py-3 px-4 text-right font-num">৳1,355.23</td>
+                <td class="py-3 px-4 text-right font-num font-semibold">৳2,475.82</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">স্বাভাবিক</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 text-slate-700 font-medium">রিচ / ইম্প্রেশন</td>
+                <td class="py-3 px-4 text-right font-num">10,225 / 13,568</td>
+                <td class="py-3 px-4 text-right font-num">13,393 / 18,227</td>
+                <td class="py-3 px-4 text-right font-num font-semibold">23,618 / 31,795</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">↑ রিচ বেড়েছে</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 text-slate-700 font-medium">মেসেজিং কনভারসেশন</td>
+                <td class="py-3 px-4 text-right font-num">81</td>
+                <td class="py-3 px-4 text-right font-num">65</td>
+                <td class="py-3 px-4 text-right font-num font-semibold">146</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700">↓ -16 কম</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 text-slate-700 font-medium">প্রতি মেসেজে খরচ</td>
+                <td class="py-3 px-4 text-right font-num">৳13.83</td>
+                <td class="py-3 px-4 text-right font-num font-bold text-rose-600">৳20.85</td>
+                <td class="py-3 px-4 text-right font-num text-rose-600 font-semibold">+৳7.02</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700">খরচ বেড়েছে</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Page Insights Growth Grid -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+        <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-4">২. পেজ ইনসাইটস ও গ্রোথ (২৮ দিনের ট্রেন্ড আপডেট)</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <p class="text-xs text-slate-500">নিট ফলোয়ার বৃদ্ধি</p>
+            <p class="font-num text-base sm:text-lg font-bold text-slate-900 mt-1">51 <span class="text-slate-400">→</span> <span class="text-emerald-600">92</span></p>
+            <p class="text-[11px] font-semibold text-emerald-700 mt-1">+41 নতুন নিট ফলোয়ার</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <p class="text-xs text-slate-500">পেজ ভিউ (Views)</p>
+            <p class="font-num text-base sm:text-lg font-bold text-slate-900 mt-1">16.8K <span class="text-slate-400">→</span> <span class="text-cyan-700">36.2K</span></p>
+            <p class="text-[11px] font-semibold text-cyan-700 mt-1">↑ ২ গুণেরও বেশি</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <p class="text-xs text-slate-500">পেজ ভিজিট (Visits)</p>
+            <p class="font-num text-base sm:text-lg font-bold text-slate-900 mt-1">612 <span class="text-slate-400">→</span> <span class="text-cyan-700">1.5K</span></p>
+            <p class="text-[11px] font-semibold text-cyan-700 mt-1">↑ দারুণ বৃদ্ধি</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <p class="text-xs text-slate-500">ইন্টারেকশন</p>
+            <p class="font-num text-base sm:text-lg font-bold text-slate-900 mt-1">434 <span class="text-slate-400">→</span> <span class="text-emerald-600">587</span></p>
+            <p class="text-[11px] font-semibold text-emerald-700 mt-1">↑ +153 বৃদ্ধি</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 col-span-2 sm:col-span-1">
+            <p class="text-xs text-slate-500">ইনবক্স রেসপন্স রেট</p>
+            <p class="font-num text-base sm:text-lg font-bold text-slate-900 mt-1">94.7% <span class="text-slate-400">→</span> <span class="text-emerald-600">96.7%</span></p>
+            <p class="text-[11px] font-semibold text-emerald-700 mt-1">↑ +2.0% উন্নতি</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 3 COURSE ADS CUMULATIVE PERFORMANCE -->
+    <section id="sec-courses" class="tab-section space-y-5">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">৩টি কোর্স অ্যাডের পারফরম্যান্স (২৪ ডিসেম্বর পর্যন্ত)</h2>
+        <p class="text-sm text-slate-500">Meta Business Suite Recent Ads Insights অনুযায়ী মোট হিসাব</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Course 1: AI Video Editing (Best Performer) -->
+        <div class="kpi-card bg-white rounded-2xl p-5 border-2 border-emerald-400 shadow-xs relative overflow-hidden">
+          <div class="flex items-start justify-between gap-2 mb-4">
+            <div>
+              <span class="text-[11px] font-num font-semibold text-slate-400 uppercase tracking-wider">Ad_03_AI_Video_Editing</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-0.5">AI Video Editing</h3>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              ★ সেরা পারফরমার
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="p-3 rounded-xl bg-slate-50">
+              <p class="text-xs text-slate-500">মোট খরচ</p>
+              <p class="font-num font-bold text-slate-900 text-base mt-0.5">৳977.42</p>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50">
+              <p class="text-xs text-emerald-700">মোট মেসেজ</p>
+              <p class="font-num font-extrabold text-emerald-700 text-base mt-0.5">90</p>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50">
+              <p class="text-xs text-emerald-700">প্রতি মেসেজ খরচ</p>
+              <p class="font-num font-extrabold text-emerald-700 text-base mt-0.5">৳10.86</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50">
+              <p class="text-xs text-slate-500">মোট ভিউ</p>
+              <p class="font-num font-bold text-slate-900 text-base mt-0.5">18,776</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 2: Meta Ads (Steady) -->
+        <div class="kpi-card bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <div class="flex items-start justify-between gap-2 mb-4">
+            <div>
+              <span class="text-[11px] font-num font-semibold text-slate-400 uppercase tracking-wider">Ad_02_Meta_Ads</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-0.5">Meta Ads</h3>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+              স্থিতিশীল
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="p-3 rounded-xl bg-slate-50">
+              <p class="text-xs text-slate-500">মোট খরচ</p>
+              <p class="font-num font-bold text-slate-900 text-base mt-0.5">৳981.96</p>
+            </div>
+            <div class="p-3 rounded-xl bg-blue-50">
+              <p class="text-xs text-blue-700">মোট মেসেজ</p>
+              <p class="font-num font-extrabold text-blue-700 text-base mt-0.5">41</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50">
+              <p class="text-xs text-amber-700">প্রতি মেসেজ খরচ</p>
+              <p class="font-num font-extrabold text-amber-700 text-base mt-0.5">৳23.95</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50">
+              <p class="text-xs text-slate-500">মোট ভিউ</p>
+              <p class="font-num font-bold text-slate-900 text-base mt-0.5">5,712</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 3: Cloud Accounting (High Cost) -->
+        <div class="kpi-card bg-white rounded-2xl p-5 border border-rose-200 shadow-xs">
+          <div class="flex items-start justify-between gap-2 mb-4">
+            <div>
+              <span class="text-[11px] font-num font-semibold text-slate-400 uppercase tracking-wider">Ad_01_Cloud_Accounting</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-0.5">Cloud Accounting</h3>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">
+              খরচ বেশি
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="p-3 rounded-xl bg-slate-50">
+              <p class="text-xs text-slate-500">মোট খরচ</p>
+              <p class="font-num font-bold text-slate-900 text-base mt-0.5">৳573.46</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50">
+              <p class="text-xs text-slate-500">মোট মেসেজ</p>
+              <p class="font-num font-extrabold text-slate-800 text-base mt-0.5">19</p>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50">
+              <p class="text-xs text-rose-700">প্রতি মেসেজ খরচ</p>
+              <p class="font-num font-extrabold text-rose-700 text-base mt-0.5">৳30.31</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50">
+              <p class="text-xs text-slate-500">মোট ভিউ</p>
+              <p class="font-num font-bold text-slate-900 text-base mt-0.5">5,660</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LEADS SUMMARY -->
+    <section id="sec-leads" class="tab-section space-y-5">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">দিন ১ ও দিন ২-এর পূর্ণাঙ্গ লিডস সামারি</h2>
+        <p class="text-sm text-slate-500">Meta Business Suite Inbox ও Master Tracker-এর আপডেটেড তথ্য</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Day 1 Leads Card -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-3.5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-bold text-slate-900">দিন ১ (২৩ ডিসেম্বর ২০২৬)</h3>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 font-num">196 New Entries</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex justify-between"><span>ফোন নম্বরসহ লিড:</span> <strong class="font-num text-slate-900">75 (29 WhatsApp Ads)</strong></li>
+            <li class="flex justify-between"><span>অ্যাসাইনমেন্ট (আঁখি):</span> <strong class="font-num text-slate-900">32</strong></li>
+            <li class="flex justify-between"><span>অ্যাসাইনমেন্ট (সুমন):</span> <strong class="font-num text-slate-900">14</strong></li>
+            <li class="flex justify-between"><span>আনঅ্যাসাইনড (Unassigned):</span> <strong class="font-num text-amber-700">150</strong></li>
+            <li class="flex justify-between"><span>ফলো-আপ প্রয়োজন:</span> <strong class="font-num text-rose-600">6</strong></li>
+          </ul>
+        </div>
+
+        <!-- Day 2 Leads Card -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-3.5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-bold text-slate-900">দিন ২ (২৪ ডিসেম্বর ২০২৬)</h3>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-50 text-cyan-800 font-num">88 Total (76 New)</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex justify-between"><span>ফোন নম্বরসহ লিড:</span> <strong class="font-num text-slate-900">23 (19 টি ২৪ ডিসে • 22 WA Ads)</strong></li>
+            <li class="flex justify-between"><span>অ্যাসাইনমেন্ট (আঁখি — ২৪ ডিসে):</span> <strong class="font-num text-slate-900">33</strong></li>
+            <li class="flex justify-between"><span>আনঅ্যাসাইনড (২৪ ডিসে):</span> <strong class="font-num text-amber-700">43</strong></li>
+            <li class="flex justify-between"><span>ফলো-আপ প্রয়োজন:</span> <strong class="font-num text-rose-600">10 (সর্বমোট 13)</strong></li>
+          </ul>
+          <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+            <strong>নোট:</strong> ২৪ ডিসেম্বরের ফোন নম্বর ছাড়া <strong>৫৭টি নতুন Messenger/WhatsApp লিড</strong> দ্রুত ফলো-আপ ও নম্বর সংগ্রহের জন্য ইতিমধ্যেই <strong>Master Tracker</strong>-এ যোগ করা হয়েছে।
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NEXT STEPS & ACTION PLAN -->
+    <section id="sec-nextsteps" class="tab-section space-y-5">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">পরবর্তী করণীয় ও অ্যাকশন প্ল্যান (২৫ ডিসেম্বর থেকে)</h2>
+        <p class="text-sm text-slate-500">১লা জানুয়ারি ২০২৭ ব্যাচের সর্বোচ্চ ভর্তি নিশ্চিত করতে করণীয়</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Step 1 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex gap-4">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 font-num font-extrabold flex items-center justify-center shrink-0">1</div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">বাজেট অপ্টিমাইজেশন</h3>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+              সেরা পারফরমার <strong>AI Video Editing (Ad_03 — ৳10.86/মেসেজ)</strong> অ্যাডটিতে বাজেট বাড়ান। <strong>Cloud Accounting (Ad_01 — ৳30.31/মেসেজ)</strong> রিভিউ করে প্রয়োজনে বাজেট কমান এবং <strong>Meta Ads (Ad_02)</strong> আপাতত স্থিতিশীল রাখুন।
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex gap-4">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 font-num font-extrabold flex items-center justify-center shrink-0">2</div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">লিড ও ফোন নম্বর সংগ্রহ</h3>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+              Master Tracker-এ যুক্ত করা দিন ২-এর <strong>৫৭টি Messenger লিড</strong> থেকে দ্রুত <code>/lead</code> টেমপ্লেট ব্যবহার করে ফোন নম্বর সংগ্রহ করুন। এছাড়া ১০+ <strong>Follow-up Needed</strong> লিডগুলোকে ১লা জানুয়ারি ব্যাচের ৩০% ডিসকাউন্ট অফারে ভর্তি ক্লোজ করুন।
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex gap-4">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 font-num font-extrabold flex items-center justify-center shrink-0">3</div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">অ্যাডমিন ও টেকনিক্যাল কাজ</h3>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+              ভবিষ্যতে অ্যাড যেন বন্ধ না হয়, সেজন্য অ্যাডমিন প্যানেল থেকে Meta Ads Manager-এর <strong>Advertiser Verification</strong> সম্পন্ন করুন। পাশাপাশি Facebook হোমপেজ থেকে বর্তমান মোট ফলোয়ার সংখ্যা যাচাই করে রাখুন।
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex gap-4">
+          <div class="w-9 h-9 rounded-xl bg-cyan-100 text-cyan-800 font-num font-extrabold flex items-center justify-center shrink-0">4</div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">ইনবক্স ও ডেইলি কনটেন্ট</h3>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+              Saved Replies (<code>/details</code>, <code>/address</code>, <code>/bkash</code>) ব্যবহার করে <strong>96.7% রেসপন্স রেট</strong> ধরে রাখুন। ১লা জানুয়ারি ব্যাচের জন্য প্রতিদিন স্টোরিতে কাউন্টডাউন, পোল ও কুইজ পোস্ট চালু রাখুন।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-8 border-t border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 text-center text-xs sm:text-sm text-slate-500 font-num">
+      CareerSkill Pro • Batch: 1 January 2027 (Flat 30% Discount) • Report Generated: 25 Dec 2026
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts: Tabs & Chart.js -->
+  <script>
+    // Tab Filtering Logic
+    const tabButtons = document.querySelectorAll('.nav-tab');
+    const sections = {
+      overview: document.getElementById('sec-overview'),
+      comparison: document.getElementById('sec-comparison'),
+      courses: document.getElementById('sec-courses'),
+      leads: document.getElementById('sec-leads'),
+      nextsteps: document.getElementById('sec-nextsteps'),
+    };
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+
+        tabButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        if (target === 'all') {
+          Object.values(sections).forEach((sec) => (sec.style.display = ''));
+        } else {
+          Object.entries(sections).forEach(([key, sec]) => {
+            sec.style.display = key === target ? '' : 'none';
+          });
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Global Chart.js Font Defaults
+    Chart.defaults.font.family = '"Plus Jakarta Sans", "Hind Siliguri", sans-serif';
+    Chart.defaults.color = '#475569';
+
+    // Chart 1: Grouped Bar Chart (Day 1 vs Day 2)
+    const ctx1 = document.getElementById('dayComparisonChart').getContext('2d');
+    new Chart(ctx1, {
+      type: 'bar',
+      data: {
+        labels: ['মোট খরচ (৳)', 'রিচ (Reach ÷ 10)', 'মোট রেজাল্ট (Visits+Msgs)'],
+        datasets: [
+          {
+            label: 'দিন ১ (২৩ ডিসেম্বর)',
+            data: [1634.44, 1251.3, 342],
+            backgroundColor: '#0f2342',
+            borderRadius: 8,
+            barPercentage: 0.72,
+          },
+          {
+            label: 'দিন ২ (২৪ ডিসেম্বর)',
+            data: [1848.42, 1696.1, 361],
+            backgroundColor: '#10b981',
+            borderRadius: 8,
+            barPercentage: 0.72,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { boxWidth: 12, usePointStyle: true, padding: 16 }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                const idx = ctx.dataIndex;
+                const val = ctx.raw;
+                if (idx === 0) return `${ctx.dataset.label}: ৳${val.toFixed(2)}`;
+                if (idx === 1) return `${ctx.dataset.label}: ${Math.round(val * 10).toLocaleString()} জন`;
+                return `${ctx.dataset.label}: ${val} টি`;
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: '#f1f5f9' }
+          },
+          x: {
+            grid: { display: false }
+          }
+        }
+      }
+    });
+
+    // Chart 2: Horizontal Bar Chart (3 Course Ads Cumulative)
+    const ctx2 = document.getElementById('courseAdsChart').getContext('2d');
+    new Chart(ctx2, {
+      type: 'bar',
+      data: {
+        labels: ['AI Video Editing', 'Meta Ads', 'Cloud Accounting'],
+        datasets: [
+          {
+            label: 'মোট মেসেজ (Messages)',
+            data: [90, 41, 19],
+            backgroundColor: ['#10b981', '#06b6d4', '#64748b'],
+            borderRadius: 8,
+            barPercentage: 0.65,
+          },
+          {
+            label: 'প্রতি মেসেজ খরচ (৳)',
+            data: [10.86, 23.95, 30.31],
+            backgroundColor: ['#a7f3d0', '#bae6fd', '#fda4af'],
+            borderRadius: 8,
+            barPercentage: 0.65,
+          }
+        ]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { boxWidth: 12, usePointStyle: true, padding: 16 }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                if (ctx.datasetIndex === 1) {
+                  return `${ctx.dataset.label}: ৳${ctx.raw.toFixed(2)}`;
+                }
+                return `${ctx.dataset.label}: ${ctx.raw} টি`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            grid: { color: '#f1f5f9' }
+          },
+          y: {
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

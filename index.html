@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CareerSkill Pro — ৩ দিনের ক্যাম্পেইন রিপোর্ট (২৩–২৫ ডিসেম্বর ২০২৬)</title>
+  <title>CareerSkill Pro — ফাইনাল ক্যাম্পেইন রিপোর্ট (২৩–৩১ ডিসেম্বর ২০২৬)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -27,11 +27,7 @@
       --radius: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
@@ -41,10 +37,7 @@
       padding: 20px 14px 48px;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1120px; margin: 0 auto; }
 
     /* Header */
     .header {
@@ -61,16 +54,8 @@
       box-shadow: var(--shadow);
     }
 
-    .header h1 {
-      font-size: clamp(1.4rem, 3vw, 1.9rem);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .header p {
-      color: #cbd5e1;
-      font-size: 0.95rem;
-    }
+    .header h1 { font-size: clamp(1.4rem, 3vw, 1.95rem); font-weight: 700; margin-bottom: 6px; }
+    .header p { color: #cbd5e1; font-size: 0.95rem; }
 
     .badge {
       display: inline-block;
@@ -95,11 +80,7 @@
       cursor: pointer;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
-
-    .btn-print:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
+    .btn-print:hover { opacity: 0.92; transform: translateY(-1px); }
 
     /* Section Titles */
     .section-title {
@@ -111,7 +92,6 @@
       gap: 8px;
       color: var(--text);
     }
-
     .section-title::before {
       content: '';
       width: 5px;
@@ -123,7 +103,7 @@
     /* KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
       margin-bottom: 24px;
     }
@@ -136,25 +116,14 @@
       box-shadow: var(--shadow);
     }
 
-    .kpi-label {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 500;
-      margin-bottom: 6px;
-    }
-
+    .kpi-label { font-size: 0.85rem; color: var(--muted); font-weight: 500; margin-bottom: 6px; }
     .kpi-value {
       font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
       font-size: 1.55rem;
       font-weight: 700;
       color: var(--text);
     }
-
-    .kpi-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
 
     .kpi-blue { border-top: 4px solid var(--primary); }
     .kpi-green { border-top: 4px solid var(--success); }
@@ -168,7 +137,6 @@
       gap: 16px;
       margin-bottom: 24px;
     }
-
     .chart-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -176,19 +144,8 @@
       padding: 20px;
       box-shadow: var(--shadow);
     }
-
-    .chart-card h3 {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-      color: var(--text);
-    }
-
-    .chart-wrap {
-      position: relative;
-      height: 240px;
-      width: 100%;
-    }
+    .chart-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 14px; color: var(--text); }
+    .chart-wrap { position: relative; height: 260px; width: 100%; }
 
     /* Tables */
     .table-card {
@@ -200,46 +157,14 @@
       margin-bottom: 20px;
       overflow-x: auto;
     }
+    .table-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; color: var(--text); }
 
-    .table-card h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: var(--text);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 640px;
-      font-size: 0.94rem;
-    }
-
-    th, td {
-      padding: 12px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: #f8fafc;
-      color: #475569;
-      font-weight: 600;
-      font-size: 0.86rem;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr.total-row {
-      background: var(--primary-light);
-      font-weight: 700;
-    }
-
-    tr.total-row td {
-      color: #1e3a8a;
-    }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.94rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; color: #475569; font-weight: 600; font-size: 0.86rem; }
+    tr:last-child td { border-bottom: none; }
+    tr.total-row { background: var(--primary-light); font-weight: 700; }
+    tr.total-row td { color: #1e3a8a; }
 
     .pill {
       display: inline-block;
@@ -248,89 +173,34 @@
       font-size: 0.78rem;
       font-weight: 600;
     }
-
     .pill-green { background: var(--success-light); color: var(--success); }
     .pill-blue { background: var(--primary-light); color: var(--primary); }
     .pill-amber { background: var(--warning-light); color: var(--warning); }
+    .pill-purple { background: var(--purple-light); color: var(--purple); }
 
-    /* Daily Cards */
-    .days-grid {
+    /* Insight Grid */
+    .mini-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
     }
-
-    .day-card {
+    .mini-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
+      border-radius: 12px;
+      padding: 14px 16px;
       box-shadow: var(--shadow);
     }
+    .mini-card .label { font-size: 0.8rem; color: var(--muted); }
+    .mini-card .val { font-size: 1.25rem; font-weight: 700; color: var(--text); margin-top: 2px; }
 
-    .day-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-
-    .day-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .day-date {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .day-block {
-      background: #f8fafc;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
-
-    .day-block h4 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .day-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      margin-bottom: 3px;
-    }
-
-    .day-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 10px;
-      margin-top: 8px;
-      border-top: 1px dashed var(--border);
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.84rem;
-      margin-top: 32px;
-    }
+    .footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 32px; }
 
     @media print {
       body { background: #fff; padding: 0; }
       .btn-print { display: none; }
-      .kpi-card, .chart-card, .table-card, .day-card { box-shadow: none; break-inside: avoid; }
+      .kpi-card, .chart-card, .table-card, .mini-card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
@@ -339,148 +209,96 @@
     <!-- Header -->
     <div class="header">
       <div>
-        <h1>CareerSkill Pro — পেইড ক্যাম্পেইন রিপোর্ট</h1>
-        <p>৩ দিনের আলাদা আলাদা ও সর্বমোট ফলাফল (২৩ – ২৫ ডিসেম্বর ২০২৬) • ব্যাচ: ১লা জানুয়ারি ২০২৭</p>
+        <h1>CareerSkill Pro — ফাইনাল ক্যাম্পেইন রিপোর্ট</h1>
+        <p>সম্পূর্ণ ৯ দিনের ক্যাম্পেইন ফলাফল (২৩ – ৩১ ডিসেম্বর ২০২৬) • ব্যাচ: জানুয়ারি ২০২৭</p>
       </div>
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span class="badge">দিন ১ • দিন ২ • দিন ৩ • মোট</span>
+        <span class="badge">Final Report • ৯ দিন (Completed)</span>
         <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
       </div>
     </div>
 
-    <!-- 3-Day Grand Total KPIs -->
-    <div class="section-title">৩ দিনের সর্বমোট ফলাফল (২৩ – ২৫ ডিসেম্বর ২০২৬)</div>
+    <!-- Grand Total KPIs -->
+    <div class="section-title">সর্বমোট ক্যাম্পেইন ফলাফল (২৩ – ৩১ ডিসেম্বর ২০২৬ | মোট ৯ দিন)</div>
     <div class="kpi-grid">
       <div class="kpi-card kpi-blue">
-        <div class="kpi-label">মোট অ্যাড খরচ (৩ দিন)</div>
-        <div class="kpi-value">৳5,927.16</div>
-        <div class="kpi-sub">ফলোয়ার ৳1,567.85 + কোর্স ৳4,359.31</div>
+        <div class="kpi-label">মোট অ্যাড খরচ (৯ দিন)</div>
+        <div class="kpi-value">৳18,058.11</div>
+        <div class="kpi-sub">ফলোয়ার ৳4,513.25 + কোর্স ৳13,544.86<br/>গড় খরচ: ৳2,006.46 / দিন</div>
       </div>
       <div class="kpi-card kpi-green">
         <div class="kpi-label">মোট কোর্স মেসেজ (Conversations)</div>
-        <div class="kpi-value">240টি</div>
-        <div class="kpi-sub">গড় খরচ: ৳18.16 / মেসেজ</div>
+        <div class="kpi-value">878টি</div>
+        <div class="kpi-sub">গড় খরচ: ৳15.43 / মেসেজ</div>
       </div>
       <div class="kpi-card kpi-purple">
-        <div class="kpi-label">মোট পেজ ভিজিট (Follower Camp.)</div>
-        <div class="kpi-value">929টি</div>
-        <div class="kpi-sub">গড় খরচ: ৳1.69 / ভিজিট</div>
+        <div class="kpi-label">মোট পেজ ভিজিট ও ফলোয়ার</div>
+        <div class="kpi-value">3,217 ভিজিট</div>
+        <div class="kpi-sub">গড় ৳1.40/ভিজিট • নতুন ফলোয়ার: 270 (নিট 238)</div>
       </div>
       <div class="kpi-card kpi-amber">
-        <div class="kpi-label">মোট রিচ ও ইম্প্রেশন</div>
-        <div class="kpi-value">49,683</div>
-        <div class="kpi-sub">ইম্প্রেশন: 63,476</div>
+        <div class="kpi-label">মোট রেজিস্টার্ড শিক্ষার্থী</div>
+        <div class="kpi-value">142 জন</div>
+        <div class="kpi-sub">খরচ/রেজি.: ৳95.39 (কোর্স অ্যাড) • ৳127.17 (মোট)</div>
+      </div>
+    </div>
+
+    <!-- Page Insights Summary (Meta Business Suite: 3 Dec – 30 Dec 2026) -->
+    <div class="section-title">Meta Business Suite পেজ ইনসাইটস (৩ – ৩০ ডিসেম্বর ২০২৬)</div>
+    <div class="mini-grid">
+      <div class="mini-card">
+        <div class="label">Views / Viewers</div>
+        <div class="val">178.7K / 94,957</div>
+      </div>
+      <div class="mini-card">
+        <div class="label">নতুন ফলোয়ার (Gross / Net)</div>
+        <div class="val">270 / 238 <span style="font-size:0.8rem;color:#64748b;">(Unfollow: 32)</span></div>
+      </div>
+      <div class="mini-card">
+        <div class="label">Content Interactions</div>
+        <div class="val">1.5K</div>
+      </div>
+      <div class="mini-card">
+        <div class="label">Facebook Page Visits</div>
+        <div class="val">9.1K</div>
+      </div>
+      <div class="mini-card">
+        <div class="label">3-Sec Video Views</div>
+        <div class="val">33K</div>
+      </div>
+      <div class="mini-card">
+        <div class="label">মোট Conversations (Inbox)</div>
+        <div class="val">531 <span style="font-size:0.8rem;color:#059669;">(New: 520)</span></div>
       </div>
     </div>
 
     <!-- Charts -->
     <div class="charts-grid">
       <div class="chart-card">
-        <h3>দিনভিত্তিক মোট অ্যাড খরচ (BDT)</h3>
+        <h3>কোর্সভিত্তিক মেসেজ বনাম রেজিস্টার্ড শিক্ষার্থী</h3>
         <div class="chart-wrap">
-          <canvas id="spendChart"></canvas>
+          <canvas id="courseCompareChart"></canvas>
         </div>
       </div>
       <div class="chart-card">
-        <h3>কোর্স বুস্টিং — দিনভিত্তিক মেসেজ ও খরচ/মেসেজ</h3>
+        <h3>রেজিস্টার্ড শিক্ষার্থীদের জেলাভিত্তিক বণ্টন (মোট ১৪২ জন)</h3>
         <div class="chart-wrap">
-          <canvas id="msgChart"></canvas>
+          <canvas id="districtChart"></canvas>
         </div>
       </div>
     </div>
 
-    <!-- Day-by-Day Separate Cards -->
-    <div class="section-title">দিনভিত্তিক আলাদা আলাদা ফলাফল</div>
-    <div class="days-grid">
-      <!-- Day 1 -->
-      <div class="day-card">
-        <div class="day-header">
-          <div class="day-title">দিন ১</div>
-          <div class="day-date">২৩ ডিসেম্বর ২০২৬</div>
-        </div>
-        <div class="day-block">
-          <h4>ফলোয়ার গ্রোথ (CSP_Follower_Growth)</h4>
-          <div class="day-row"><span>খরচ:</span><strong>৳513.85</strong></div>
-          <div class="day-row"><span>রিচ / ইম্প্রেশন:</span><span>2,288 / 2,966</span></div>
-          <div class="day-row"><span>রেজাল্ট (Page Visits):</span><strong>261টি</strong></div>
-          <div class="day-row"><span>খরচ / ভিজিট:</span><span>৳1.97</span></div>
-        </div>
-        <div class="day-block">
-          <h4>কোর্স বুস্টিং (Course_Boosting_Leads)</h4>
-          <div class="day-row"><span>খরচ:</span><strong>৳1,120.59</strong></div>
-          <div class="day-row"><span>রিচ / ইম্প্রেশন:</span><span>10,225 / 13,568</span></div>
-          <div class="day-row"><span>রেজাল্ট (Messages):</span><strong>81টি</strong></div>
-          <div class="day-row"><span>খরচ / মেসেজ:</span><span>৳13.83</span></div>
-        </div>
-        <div class="day-total">
-          <span>দিন ১ মোট খরচ</span>
-          <span>৳1,634.44</span>
-        </div>
-      </div>
-
-      <!-- Day 2 -->
-      <div class="day-card">
-        <div class="day-header">
-          <div class="day-title">দিন ২</div>
-          <div class="day-date">২৪ ডিসেম্বর ২০২৬</div>
-        </div>
-        <div class="day-block">
-          <h4>ফলোয়ার গ্রোথ (CSP_Follower_Growth)</h4>
-          <div class="day-row"><span>খরচ:</span><strong>৳493.19</strong></div>
-          <div class="day-row"><span>রিচ / ইম্প্রেশন:</span><span>3,568 / 3,966</span></div>
-          <div class="day-row"><span>রেজাল্ট (Page Visits):</span><strong>296টি</strong></div>
-          <div class="day-row"><span>খরচ / ভিজিট:</span><span>৳1.67</span></div>
-        </div>
-        <div class="day-block">
-          <h4>কোর্স বুস্টিং (Course_Boosting_Leads)</h4>
-          <div class="day-row"><span>খরচ:</span><strong>৳1,355.23</strong></div>
-          <div class="day-row"><span>রিচ / ইম্প্রেশন:</span><span>13,393 / 18,227</span></div>
-          <div class="day-row"><span>রেজাল্ট (Messages):</span><strong>65টি</strong></div>
-          <div class="day-row"><span>খরচ / মেসেজ:</span><span>৳20.85</span></div>
-        </div>
-        <div class="day-total">
-          <span>দিন ২ মোট খরচ</span>
-          <span>৳1,848.42</span>
-        </div>
-      </div>
-
-      <!-- Day 3 -->
-      <div class="day-card">
-        <div class="day-header">
-          <div class="day-title">দিন ৩</div>
-          <div class="day-date">২৫ ডিসেম্বর ২০২৬</div>
-        </div>
-        <div class="day-block">
-          <h4>ফলোয়ার গ্রোথ (CSP_Follower_Growth)</h4>
-          <div class="day-row"><span>খরচ:</span><strong>৳560.81</strong></div>
-          <div class="day-row"><span>রিচ / ইম্প্রেশন:</span><span>4,373 / 4,622</span></div>
-          <div class="day-row"><span>রেজাল্ট (Page Visits):</span><strong>372টি</strong></div>
-          <div class="day-row"><span>খরচ / ভিজিট:</span><span>৳1.51</span></div>
-        </div>
-        <div class="day-block">
-          <h4>কোর্স বুস্টিং (Course_Boosting_Leads)</h4>
-          <div class="day-row"><span>খরচ:</span><strong>৳1,883.49</strong></div>
-          <div class="day-row"><span>রিচ / ইম্প্রেশন:</span><span>15,836 / 20,127</span></div>
-          <div class="day-row"><span>রেজাল্ট (Messages):</span><strong>94টি</strong></div>
-          <div class="day-row"><span>খরচ / মেসেজ:</span><span>৳20.04</span></div>
-        </div>
-        <div class="day-total">
-          <span>দিন ৩ মোট খরচ</span>
-          <span>৳2,444.30</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3-Day Summary Table -->
+    <!-- Campaign Level Summary Table -->
     <div class="table-card">
-      <h3>৩ দিনের ক্যাম্পেইনভিত্তিক মোট সারাংশ (Total Summary)</h3>
+      <h3>ক্যাম্পেইনভিত্তিক চূড়ান্ত সারাংশ (২৩–৩১ ডিসেম্বর ২০২৬ | মোট ৯ দিন)</h3>
       <table>
         <thead>
           <tr>
             <th>ক্যাম্পেইনের নাম</th>
             <th>মোট খরচ (BDT)</th>
-            <th>মোট রিচ</th>
-            <th>মোট ইম্প্রেশন</th>
+            <th>দৈনিক গড় খরচ</th>
+            <th>রিচ (Reach)</th>
+            <th>ইম্প্রেশন</th>
             <th>মোট রেজাল্ট</th>
             <th>গড় খরচ / রেজাল্ট</th>
           </tr>
@@ -488,105 +306,189 @@
         <tbody>
           <tr>
             <td><strong>CSP_Follower_Growth_Dec2026</strong></td>
-            <td>৳1,567.85</td>
-            <td>10,229</td>
-            <td>11,554</td>
-            <td>929 Page Visits</td>
-            <td><span class="pill pill-green">৳1.69</span></td>
+            <td>৳4,513.25</td>
+            <td>৳501.47</td>
+            <td>33,860</td>
+            <td>42,245</td>
+            <td>3,217 Page Visits</td>
+            <td><span class="pill pill-purple">৳1.40</span></td>
           </tr>
           <tr>
             <td><strong>Course_Boosting_Leads_Jan2027</strong></td>
-            <td>৳4,359.31</td>
-            <td>39,454</td>
-            <td>51,922</td>
-            <td>240 Messages</td>
-            <td><span class="pill pill-blue">৳18.16</span></td>
+            <td>৳13,544.86</td>
+            <td>৳1,504.98</td>
+            <td>64,613</td>
+            <td>134,338</td>
+            <td>878 Messages</td>
+            <td><span class="pill pill-blue">৳15.43</span></td>
           </tr>
           <tr class="total-row">
-            <td>সর্বমোট (৩ দিন)</td>
-            <td>৳5,927.16</td>
-            <td>49,683</td>
-            <td>63,476</td>
+            <td>সর্বমোট (২টি ক্যাম্পেইন)</td>
+            <td>৳18,058.11</td>
+            <td>৳2,006.46</td>
+            <td>98,473*</td>
+            <td>176,583</td>
             <td>—</td>
             <td>—</td>
           </tr>
         </tbody>
       </table>
+      <p style="font-size:0.78rem;color:#64748b;margin-top:8px;">*নোট: দুটি ক্যাম্পেইনের আলাদা আলাদা Reach-এর যোগফল 98,473।</p>
     </div>
 
-    <!-- Ad Set Level Status Table -->
+    <!-- Ad Level Performance Table -->
     <div class="table-card">
-      <h3>৩টি কোর্স অ্যাড সেটের অবস্থা (Ads Manager — ২২–২৫ ডিসেম্বর)</h3>
+      <h3>অ্যাডভিত্তিক পারফরম্যান্স (Ads Manager: ৭টি অ্যাড)</h3>
       <table>
         <thead>
           <tr>
-            <th>Ad Set নাম</th>
-            <th>ডেইলি বাজেট</th>
-            <th>মোট খরচ</th>
-            <th>মেসেজ (Results)</th>
-            <th>খরচ / মেসেজ</th>
-            <th>রিচ / ইম্প্রেশন</th>
+            <th>অ্যাডের নাম</th>
+            <th>কোর্স / ধরন</th>
+            <th>রেজাল্ট</th>
+            <th>খরচ / রেজাল্ট</th>
+            <th>আনুমানিক খরচ (BDT)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>AI Video Editing (18–30)</strong></td>
-            <td>৳500.00</td>
-            <td>৳1,493.41</td>
-            <td><strong>142টি</strong></td>
-            <td><span class="pill pill-green">৳10.52</span></td>
-            <td>18,449 / 29,613</td>
+            <td><strong>Ad_03_AI_Video_Editing</strong></td>
+            <td>AI Video Editing</td>
+            <td><strong>360টি</strong> মেসেজ</td>
+            <td><span class="pill pill-green">৳9.62</span></td>
+            <td>৳3,463.20</td>
           </tr>
           <tr>
-            <td><strong>Meta Ads (18–30)</strong></td>
-            <td>৳500.00</td>
-            <td>৳1,561.72</td>
-            <td><strong>63টি</strong></td>
-            <td><span class="pill pill-blue">৳24.79</span></td>
-            <td>5,730 / 9,842</td>
+            <td><strong>Ad_03_AI_Video_Editing_FreeTrial_Img</strong></td>
+            <td>AI Video Editing</td>
+            <td><strong>139টি</strong> মেসেজ</td>
+            <td><span class="pill pill-green">৳7.60</span></td>
+            <td>৳1,056.40</td>
           </tr>
           <tr>
-            <td><strong>Cloud Accounting (18–40)</strong></td>
-            <td>৳500.00</td>
-            <td>৳1,356.76</td>
-            <td><strong>35টি</strong></td>
-            <td><span class="pill pill-amber">৳38.76</span></td>
-            <td>7,588 / 13,058</td>
+            <td><strong>Ad_02_Meta_Ads</strong></td>
+            <td>Meta Ads</td>
+            <td><strong>113টি</strong> মেসেজ</td>
+            <td><span class="pill pill-blue">৳27.80</span></td>
+            <td>৳3,141.40</td>
+          </tr>
+          <tr>
+            <td><strong>Ad_02_Meta_Ads_FreeTrial_Img</strong></td>
+            <td>Meta Ads</td>
+            <td><strong>74টি</strong> মেসেজ</td>
+            <td><span class="pill pill-blue">৳18.50</span></td>
+            <td>৳1,369.00</td>
+          </tr>
+          <tr>
+            <td><strong>Ad_01_Cloud_Accounting</strong></td>
+            <td>Cloud Accounting</td>
+            <td><strong>93টি</strong> মেসেজ</td>
+            <td><span class="pill pill-amber">৳34.82</span></td>
+            <td>৳3,238.26</td>
+          </tr>
+          <tr>
+            <td><strong>Ad_01_Cloud_Accounting_FreeTrial_Img</strong></td>
+            <td>Cloud Accounting</td>
+            <td><strong>99টি</strong> মেসেজ</td>
+            <td><span class="pill pill-green">৳12.92</span></td>
+            <td>৳1,279.08</td>
+          </tr>
+          <tr>
+            <td><strong>New Engagement ad</strong></td>
+            <td>Follower Growth</td>
+            <td><strong>3,217টি</strong> ভিজিট</td>
+            <td><span class="pill pill-purple">৳1.40</span></td>
+            <td>৳4,513.25</td>
           </tr>
           <tr class="total-row">
-            <td>মোট / গড়</td>
-            <td>৳1,500.00</td>
-            <td>৳4,411.89</td>
-            <td>240টি</td>
-            <td>৳18.38</td>
-            <td>31,767 / 52,513</td>
+            <td>সর্বমোট (কোর্স বুস্টিং ৬টি অ্যাড)</td>
+            <td>৩টি কোর্স</td>
+            <td>878টি মেসেজ</td>
+            <td>৳15.43</td>
+            <td>৳13,544.86</td>
           </tr>
         </tbody>
       </table>
     </div>
 
+    <!-- Course Level & Registration Table -->
+    <div class="table-card">
+      <h3>কোর্সভিত্তিক চূড়ান্ত রেজিস্ট্রেশন ও WhatsApp স্ট্যাটাস (মোট ১৪২ জন)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>কোর্সের নাম</th>
+            <th>মোট মেসেজ (Ads)</th>
+            <th>গড় খরচ / মেসেজ</th>
+            <th>রেজিস্টার্ড শিক্ষার্থী</th>
+            <th>মোট অংশ (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>AI Video Editing</strong></td>
+            <td>499টি</td>
+            <td><span class="pill pill-green">৳9.06</span></td>
+            <td><strong>63 জন</strong></td>
+            <td>44.4%</td>
+          </tr>
+          <tr>
+            <td><strong>Cloud Accounting (Xero &amp; QuickBooks Online)</strong></td>
+            <td>192টি</td>
+            <td><span class="pill pill-blue">৳23.53</span></td>
+            <td><strong>46 জন</strong></td>
+            <td>32.4%</td>
+          </tr>
+          <tr>
+            <td><strong>Meta Ads (Facebook &amp; Instagram)</strong></td>
+            <td>187টি</td>
+            <td><span class="pill pill-amber">৳24.12</span></td>
+            <td><strong>30 জন</strong></td>
+            <td>21.1%</td>
+          </tr>
+          <tr>
+            <td><strong>Not sure yet — help me choose</strong></td>
+            <td>—</td>
+            <td>—</td>
+            <td><strong>3 জন</strong></td>
+            <td>2.1%</td>
+          </tr>
+          <tr class="total-row">
+            <td>সর্বমোট রেজিস্ট্রেশন</td>
+            <td>878টি</td>
+            <td>৳15.43</td>
+            <td>142 জন</td>
+            <td>100%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.84rem;color:#475569;margin-top:10px;">
+        <strong>WhatsApp মেসেজ স্ট্যাটাস:</strong> Sent: <strong>134 জন</strong> | Pending: <strong>8 জন</strong> &nbsp;•&nbsp;
+        <strong>CRM লিড (leads_2027-01-01.csv):</strong> মোট <strong>98টি</strong> (Intake: 30)
+      </p>
+    </div>
+
     <div class="footer">
-      CareerSkill Pro • Meta Ads Performance Report (২৩–২৫ ডিসেম্বর ২০২৬)
+      CareerSkill Pro • Final Meta Ads &amp; Registration Report (২৩–৩১ ডিসেম্বর ২০২৬ | ৯ দিন)
     </div>
   </div>
 
   <script>
-    // Daily Spend Chart
-    new Chart(document.getElementById('spendChart'), {
+    // Course Messages vs Registered Students Chart
+    new Chart(document.getElementById('courseCompareChart'), {
       type: 'bar',
       data: {
-        labels: ['দিন ১ (২৩ ডিসে.)', 'দিন ২ (২৪ ডিসে.)', 'দিন ৩ (২৫ ডিসে.)'],
+        labels: ['AI Video Editing', 'Cloud Accounting', 'Meta Ads'],
         datasets: [
           {
-            label: 'ফলোয়ার গ্রোথ (BDT)',
-            data: [513.85, 493.19, 560.81],
-            backgroundColor: '#7c3aed',
+            label: 'মোট মেসেজ (Ads)',
+            data: [499, 192, 187],
+            backgroundColor: '#2563eb',
             borderRadius: 6
           },
           {
-            label: 'কোর্স বুস্টিং (BDT)',
-            data: [1120.59, 1355.23, 1883.49],
-            backgroundColor: '#2563eb',
+            label: 'রেজিস্টার্ড শিক্ষার্থী',
+            data: [63, 46, 30],
+            backgroundColor: '#059669',
             borderRadius: 6
           }
         ]
@@ -595,57 +497,27 @@
         responsive: true,
         maintainAspectRatio: false,
         plugins: { legend: { position: 'bottom' } },
-        scales: {
-          x: { stacked: true, grid: { display: false } },
-          y: { stacked: true, beginAtZero: true }
-        }
+        scales: { y: { beginAtZero: true } }
       }
     });
 
-    // Course Boosting Messages & Cost per Message Chart
-    new Chart(document.getElementById('msgChart'), {
-      type: 'bar',
+    // District Breakdown Chart
+    new Chart(document.getElementById('districtChart'), {
+      type: 'doughnut',
       data: {
-        labels: ['দিন ১ (২৩ ডিসে.)', 'দিন ২ (২৪ ডিসে.)', 'দিন ৩ (২৫ ডিসে.)'],
-        datasets: [
-          {
-            label: 'মোট মেসেজ (সংখ্যা)',
-            data: [81, 65, 94],
-            backgroundColor: '#059669',
-            borderRadius: 6,
-            yAxisID: 'y'
-          },
-          {
-            label: 'খরচ / মেসেজ (BDT)',
-            data: [13.83, 20.85, 20.04],
-            type: 'line',
-            borderColor: '#d97706',
-            backgroundColor: '#d97706',
-            tension: 0.3,
-            borderWidth: 3,
-            pointRadius: 5,
-            yAxisID: 'y1'
-          }
-        ]
+        labels: ['Dhaka (76)', 'Chattogram (21)', 'Other (12)', 'Rajshahi (8)', 'Khulna (7)', 'Barishal (6)', 'Rangpur (5)', 'Sylhet (5)', 'Mymensingh (2)'],
+        datasets: [{
+          data: [76, 21, 12, 8, 7, 6, 5, 5, 2],
+          backgroundColor: ['#2563eb', '#059669', '#7c3aed', '#d97706', '#0ea5e9', '#ec4899', '#14b8a6', '#f43f5e', '#64748b'],
+          borderWidth: 2,
+          borderColor: '#ffffff'
+        }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { position: 'bottom' } },
-        scales: {
-          y: {
-            type: 'linear',
-            position: 'left',
-            beginAtZero: true,
-            title: { display: true, text: 'মেসেজ সংখ্যা' }
-          },
-          y1: {
-            type: 'linear',
-            position: 'right',
-            beginAtZero: true,
-            grid: { drawOnChartArea: false },
-            title: { display: true, text: 'খরচ (BDT)' }
-          }
+        plugins: {
+          legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } }
         }
       }
     });
